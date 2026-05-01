@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>linked list crud</title>
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            background: gray;
+        }
+
+        .container {
+            width: 420px;
+            margin: 40px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .list {
+            margin-top: 20px;
+            padding: 10px;
+            background: aliceblue;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>linked list crud</h2>
+        <input type="text" id="data" placeholder="masukkan data mahasiswa">
+        <button onclick="addNode()">tambah data</button>
+        <button onclick="updateNode()">update data</button>
+        <button onclick="deleteNode()">hapus data</button>
+        <div class="list" id="output"></div>
+    </div>
+
+    <script>
+        // struktur node
+        class node {
+            constructor(data) {
+                this.data = data; // menyimpana data
+                this.next = null; // pointer ke node berikutnya
+            }
+        }
+
+        // head linked list
+        let head = null;
+
+        // create: menambahkan node di akhir linked list
+        function addNode() {
+            let value = document.getElementById('data').value;
+            if (value === '') return alert ('data tidak boleh kosong');
+
+            let newNode = new node(value);
+
+            if (head === null) {
+                head = newNode; // jika list kosong, node menjadi head
+            } else {
+                let current = head;
+                while (current.next !== null) {
+                    current = current.next;
+                }
+                current.next = newNode; // menghubungkan node terakhir ke node baru
+            }
+            displayList();
+        }
+
+        // read: menampilkan isi linked list
+        function displayList() {
+            let current = head;
+            let result = '';
+            while (current !== null) {
+                result += current.data + '->';
+                current = current.next;
+            }
+            document.getElementById('output').innerText = result + 'null';
+        }
+
+        // update: mengubah data node tertentu
+        function updateNode() {
+            if (head === null) return alert('linked list kosong');
+
+            let value = document.getElementById('data').value;
+            head.data = value; // mengubah data pada head
+            displayList();
+        }
+
+        //delete: menghapus node pertama
+        function deleteNode() {
+            if (head === null) return alert('linked list kosong');
+
+            head = head.next; // menghapus head dengan mengalihkan ke node berikutnya
+            displayList();
+        }
+    </script>
+</body>
+</html>
